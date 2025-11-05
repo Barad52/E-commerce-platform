@@ -1,0 +1,14 @@
+<%- include('partials/navbar', { user }) %>
+<h1><%= product ? 'Edit' : 'Create' %> Product</h1>
+<form method="post" action="<%= product ? '/products/' + product._id + '/edit' : '/products/create' %>">
+  <input name="title" placeholder="Title" value="<%= product ? product.title : '' %>" required/>
+  <textarea name="description"><%= product ? product.description : '' %></textarea>
+  <input name="price" type="number" value="<%= product ? product.price : ''%>" required/>
+  <select name="category">
+    <option value="">--none--</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c._id %>" <%= product && product.category && (product.category.toString() === c._id.toString()) ? 'selected' : '' %>><%= c.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Save</button>
+</form>

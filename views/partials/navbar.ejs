@@ -1,0 +1,15 @@
+<nav>
+  <a href="/products">Products</a> |
+  <% if (user) { %>
+    <a href="/products/my">My Products</a> |
+    <a href="/products/create">Add Product</a> |
+    <a href="/categories">Categories</a> |
+    <form action="/auth/logout" method="post" style="display:inline;">
+      <button type="submit">Sign Out (<%= user.username %>)</button>
+    </form>
+  <% } else { %>
+    <a href="/auth/login">Login</a> |
+    <a href="/auth/register">Register</a>
+  <% } %>
+</nav>
+<hr/>

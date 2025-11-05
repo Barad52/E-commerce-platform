@@ -1,0 +1,8 @@
+<%- include('partials/navbar', { user: null }) %>
+<h1>Register</h1>
+<form method="post" action="/auth/register">
+  <input name="username" placeholder="Username" required />
+  <input name="email" placeholder="Email" required />
+  <input name="password" type="password" placeholder="Password" required />
+  <button type="submit">Register</button>
+</form>

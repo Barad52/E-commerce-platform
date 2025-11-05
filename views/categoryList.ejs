@@ -1,0 +1,19 @@
+<%- include('partials/navbar', { user }) %>
+<h1>Categories</h1>
+<ul>
+  <% categories.forEach(c => { %>
+    <li><%= c.name %>
+      <% if(user && user.role === 'admin') { %>
+        <form method="post" action="/categories/<%= c._id %>/delete" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      <% } %>
+    </li>
+  <% }) %>
+</ul>
+<% if(user && user.role === 'admin') { %>
+  <form method="post" action="/categories/create">
+    <input name="name" placeholder="New category" required />
+    <button type="submit">Add</button>
+  </form>
+<% } %>
